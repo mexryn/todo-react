@@ -3,6 +3,7 @@ const TodoInfo = (props) => {
     const {
         total,
         done,
+        onDeleteAllTaskButtonClick,
     } = props
 
     const hasTasks = total > 0
@@ -11,7 +12,7 @@ const TodoInfo = (props) => {
             Done {done} of {total}
         </div>
         {hasTasks && (
-            <button className="todo__delete-all-button" type="button">
+            <button className="todo__delete-all-button" type="button" onClick={() => onDeleteAllTaskButtonClick(id)}>
                 Delete all
             </button>
         )}

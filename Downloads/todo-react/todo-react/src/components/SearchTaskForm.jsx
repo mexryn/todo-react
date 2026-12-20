@@ -3,7 +3,8 @@ import Field from './Field.jsx'
 const SearchTaskForm = (props) => {
     
     const {
-        onSearchInput,
+        searchQuery,
+        setSearchQuery,
     } = props
 
     return (
@@ -13,7 +14,8 @@ const SearchTaskForm = (props) => {
         label='Search task'
         id='seacrh-task'
         type='seacrh'
-        onInput={(event) => onSearchInput(event.target.value)}
+        value={searchQuery}
+        onInput={(event) => setSearchQuery(event.target.value)}
         />
     </form>
     )
