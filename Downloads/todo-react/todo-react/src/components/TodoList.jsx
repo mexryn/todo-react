@@ -1,6 +1,6 @@
 import TodoItem from './TodoItem'   
 
-const TodoList = ({ tasks, onDeleteAllTaskButtonClick, onTaskCompleteChange, onDeleteTaskButtonClick, filteredTasks }) => {
+const TodoList = ({ tasks, onDeleteAllTaskButtonClick, onTaskCompleteChange, onDeleteTaskButtonClick, filteredTasks, firstIncompleteTaskId, firstIncompleteTaskRef, ref }) => {
   
   const hasTasks = tasks.length > 0 
   const isEmpty = filteredTasks?.length === 0
@@ -26,8 +26,8 @@ const TodoList = ({ tasks, onDeleteAllTaskButtonClick, onTaskCompleteChange, onD
       
       onDeleteAllTaskButtonClick={onDeleteAllTaskButtonClick}
       onDeleteTaskButtonClick={onDeleteTaskButtonClick}
-      onTaskCompleteChange={onTaskCompleteChange} />
-
+      onTaskCompleteChange={onTaskCompleteChange} 
+      ref={task.id === firstIncompleteTaskId ? firstIncompleteTaskRef : null}/>
       ))}
 
     </ul>

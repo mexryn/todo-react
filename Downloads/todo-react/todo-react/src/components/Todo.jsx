@@ -3,7 +3,7 @@ import AddTaskForm from './AddTaskForm.jsx'
 import SearchTaskForm from './SearchTaskForm.jsx'
 import TodoInfo from './TodoInfo.jsx'
 import TodoList from './TodoList.jsx'
-
+import Button from './Button.jsx'
 const Todo = () => {
 
   const [tasks, setTasks] = useState(() => { // 
@@ -16,10 +16,8 @@ const Todo = () => {
   })
 
   const [newTaskTitle, setNewTaskTitle] = useState('') // Новое состояние для хранения значения поля ввода новой задачи
+ 
 
-  const newTaskInputRef = useRef(null)
-
-  console.log('newTaskInputRef', newTaskInputRef)
   const [searchQuery, setSearchQuery] = useState('') // Фильтр для поиска задач
 
   const deleteAllTasks = () => {
@@ -58,23 +56,26 @@ const Todo = () => {
     setSearchQuery('')
     newTaskInputRef.current.focus()
     }
-    
-    console.log('newTaskInputRef', newTaskInputRef)
   }
 
   useEffect(() => {
     localStorage.setItem('tasks', JSON.stringify(tasks))
   }, [tasks])
 
+  const newTaskInputRef = useRef(null)
+
   useEffect(() => {
-    newTaskInputRef.current.focus()
+    newTaskInputRef.current?.focus()
   }, [])
 
   const clearSearchQuery = searchQuery.trim().toLowerCase()
   
   const filteredTasks = clearSearchQuery.length > 0 
-  ? tasks.filter(({ title }) => title.toLowerCase().includes(clearSearchQuery)) 
+  ? tasks.filter(({ title }) => title.toLowerCase().includes(clearSearchQuery))?.id
   : null
+
+  const firstIncompleteTaskRef = useRef(null)
+  const firstIncompleteTaskId= tasks.find(({ isDone }) => !isDone)
 
     return (
     <div className="todo">
@@ -85,7 +86,7 @@ const Todo = () => {
       addTask={addTask}
       newTaskTitle={newTaskTitle}
       setNewTaskTitle={setNewTaskTitle}
-      newTaskInputRef={newTaskInputRef}
+      ref={newTaskInputRef}
       />
 
       <SearchTaskForm 
@@ -103,7 +104,13 @@ const Todo = () => {
       onDeleteTaskButtonClick={deleteTasks}
       onDeleteAllTaskButtonClick={deleteAllTasks}
       onTaskCompleteChange={toggleTaskComplete}
+      firstIncompleteTaskId={firstIncompleteTaskId}
+      firstIncompleteTaskRef={firstIncompleteTaskRef}
       />
+
+      <Button onClick={() => firstIncompleteTaskRef.current?.scrollIntoView({ behavior: 'smooth' })}>
+        Show first incomplete task
+      </Button>
     </div>
     )
 }

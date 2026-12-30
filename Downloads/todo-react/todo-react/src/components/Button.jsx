@@ -1,6 +1,14 @@
-const Button = () => {
+const Button = (props) => {
+    const {
+        className = '',
+        type = 'button',
+        onClick,
+        children,
+    } = props
     return (
-        <button type="submit" className="button">Add</button>
+        <button type={type} className={`button ${className}`} onClick={onClick}>
+            {children}
+        </button>
     )
 }
 

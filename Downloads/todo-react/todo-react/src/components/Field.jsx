@@ -7,6 +7,7 @@ const Field = (props) => {
     type = 'text',
     value,
     onInput,
+    newTaskInputRef,
   } = props
 
     return (
@@ -28,6 +29,7 @@ const Field = (props) => {
           type={type}
           onInput={onInput}
           value={value}
+          ref={newTaskInputRef}
         />
       </div>
 
